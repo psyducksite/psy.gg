@@ -1,0 +1,74 @@
+/* GLOBAL RESET */
+* { box-sizing: border-box; margin:0; padding:0; }
+body {
+  min-height:100vh; font-family:"Segoe UI", system-ui, sans-serif;
+  color:#f5f3ff; background:
+  radial-gradient(circle at top, rgba(157,78,221,0.25), transparent 45%),
+  linear-gradient(180deg, #050008, #0b0018 60%, #050008);
+  overflow-x:hidden;
+}
+
+/* HEADER */
+header {
+  position: sticky; top:0; z-index:10;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:18px 28px;
+  background: linear-gradient(180deg, rgba(20,0,40,0.9), rgba(10,0,20,0.7));
+  border-bottom:1px solid rgba(157,78,221,0.5); backdrop-filter: blur(10px);
+}
+.logo {
+  font-size:30px; font-weight:900; letter-spacing:1px;
+  color:#e0aaff; text-shadow:0 0 12px #9d4edd, 0 0 28px rgba(157,78,221,0.8);
+  animation: glow 1.8s infinite alternate;
+}
+.creator {
+  font-size:14px; color:#c77dff; font-weight:800;
+  text-shadow:0 0 12px #9d4edd,0 0 28px #c77dff; animation: creatorGlow 2s infinite alternate;
+}
+
+/* MAIN */
+main { text-align:center; padding:60px 20px 80px; }
+h1 { font-size:clamp(36px,6vw,52px); font-weight:900; margin-bottom:14px; letter-spacing:1px;
+  background: linear-gradient(90deg, #c77dff, #f3c4ff);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  text-shadow:0 0 35px rgba(181,23,255,0.55);
+  animation: glow 2s infinite alternate;
+}
+
+/* ONLINE STATUS */
+.online { display:inline-flex; align-items:center; gap:10px; margin-bottom:60px; font-weight:600; color:#7dffb3; }
+.pulse { width:12px; height:12px; border-radius:50%; background:#7dffb3; box-shadow:0 0 12px #7dffb3; animation:pulse 1.4s infinite ease-in-out; }
+
+/* TOURNAMENT GRID */
+.tournament-grid { max-width:1200px; margin:auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:32px; padding:0 10px; }
+
+/* CARD */
+.card { position:relative; padding:26px 24px 28px; border-radius:22px;
+  background:linear-gradient(160deg, rgba(120,60,220,0.9), rgba(25,5,60,0.95));
+  border:1px solid rgba(157,78,221,0.6); box-shadow:0 0 25px rgba(157,78,221,0.35), inset 0 0 20px rgba(255,255,255,0.05);
+  transition: transform 0.35s ease, box-shadow 0.35s ease; overflow:hidden;
+}
+.card:hover { transform:translateY(-10px) scale(1.02); box-shadow:0 0 45px rgba(157,78,221,0.85), inset 0 0 25px rgba(255,255,255,0.08);}
+.card h2, .card p, .card .rules, .badge { font-weight:800; text-shadow:0 0 12px rgba(157,78,221,0.6); color:#c77dff; animation: fadeUp 0.6s ease forwards; }
+.rules { font-size:14px; margin-top:6px; }
+.card.completed { opacity:0.45; filter:grayscale(30%); }
+
+/* BADGES */
+.badge { display:inline-block; margin-top:16px; padding:7px 18px; border-radius:999px; font-size:12px; font-weight:800; letter-spacing:0.5px; text-shadow:0 0 10px rgba(0,0,0,0.2); background:#c77dff; color:#fff; }
+
+/* ADMIN PANEL */
+.admin-panel { position:fixed; bottom:22px; right:22px; width:260px; padding:18px; border-radius:20px;
+  background: linear-gradient(180deg, rgba(30,0,60,0.95), rgba(10,0,30,0.95));
+  border:1px solid rgba(157,78,221,0.6); box-shadow:0 0 40px rgba(157,78,221,0.6);
+}
+.admin-panel h3 { font-size:16px; margin-bottom:10px; color:#e0aaff; text-shadow:0 0 10px #c77dff; animation:glow 2s infinite alternate; }
+.admin-panel input, .admin-panel select, .admin-panel button { width:100%; margin-top:10px; padding:10px; border-radius:10px; border:none; outline:none; font-size:14px; background: rgba(255,255,255,0.08); color:white; }
+.admin-panel button { font-weight:800; cursor:pointer; background:linear-gradient(90deg,#9d4edd,#c77dff); box-shadow:0 0 18px rgba(157,78,221,0.7);}
+.clear-all, .logout { background:linear-gradient(90deg,#ff4d6d,#ff758f); }
+.hidden { display:none; }
+
+/* ANIMATIONS */
+@keyframes pulse { 0% { box-shadow:0 0 6px #7dffb3; } 50% { box-shadow:0 0 20px #7dffb3; } 100% { box-shadow:0 0 6px #7dffb3; } }
+@keyframes glow { 0% { text-shadow:0 0 10px #9d4edd,0 0 20px rgba(181,23,255,0.5); } 50% { text-shadow:0 0 25px #c77dff,0 0 35px rgba(157,78,221,0.7); } 100% { text-shadow:0 0 10px #9d4edd,0 0 20px rgba(181,23,255,0.5);} }
+@keyframes creatorGlow { 0% { text-shadow:0 0 12px rgba(157,78,221,0.5); } 50% { text-shadow:0 0 18px rgba(157,78,221,0.9); } 100% { text-shadow:0 0 12px rgba(157,78,221,0.5);} }
+@keyframes fadeUp { 0% { opacity:0; transform:translateY(10px);} 100% { opacity:1; transform:translateY(0);} }

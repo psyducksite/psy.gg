@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PSY.GG Tournaments</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="logo">PSY.GG</div>
+  <div class="creator">Created by Psyduck</div>
+</header>
+
+<main>
+  <h1>PSY.GG Tournament Announcements</h1>
+  <div class="online">
+    <div class="pulse"></div>
+    <span id="site-status">Online</span>
+  </div>
+
+  <div class="tournament-grid" id="tournaments"></div>
+</main>
+
+<div class="admin-panel" id="admin-locked">
+  <h3>Admin Login</h3>
+  <input type="password" id="admin-password" placeholder="Password">
+  <button onclick="unlockAdmin()">Unlock Admin</button>
+</div>
+
+<div class="admin-panel hidden" id="admin-unlocked">
+  <h3>Admin Panel</h3>
+  <input type="text" id="t-name" placeholder="Tournament Name">
+  <input type="text" id="t-time" placeholder="Time (e.g. 7PM)">
+  <input type="text" id="t-rules" placeholder="Rules">
+  <select id="t-status">
+    <option>Upcoming</option>
+    <option>In Progress</option>
+    <option>Completed</option>
+  </select>
+  <button onclick="addTournament()">Create Tournament</button>
+  <button id="toggle-status">Toggle Online/Offline</button>
+  <button id="clear-tournaments">Clear All Tournaments</button>
+  <button class="logout" onclick="lockAdmin()">Logout</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
